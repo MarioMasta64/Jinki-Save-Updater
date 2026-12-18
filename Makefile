@@ -1,4 +1,4 @@
-TARGET := seedsow-save-injector
+TARGET := jinki-save-injector
 SOURCES := source
 BUILD := build
 include $(DEVKITPRO)/libounce/switch2_rules
@@ -6,8 +6,8 @@ ARCH := $(SWITCH2_CPU) -mtp=soft -fPIE
 ELF2NRO := $(DEVKITPRO)/tools/bin/elf2nro
 NACPTOOL := $(DEVKITPRO)/tools/bin/nacptool
 
-APP_TITLE := Seedsow Save Updater
-APP_AUTHOR := Shinygati
+APP_TITLE := Jinki Save Updater
+APP_AUTHOR := Shinygati/MarioMasta64
 APP_VERSION := 1.0.0
 
 INCLUDE := $(PORTLIBS)/include

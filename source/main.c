@@ -17,8 +17,8 @@ static FILE *g_log = NULL;
 #define LOG(...) do { if (g_log) { fprintf(g_log, __VA_ARGS__); fflush(g_log); } } while(0)
 
 /* ---------- limits ---------- */
-#define DEMO_ID     0x010042d022aea000ULL
-#define FULL_ID     0x0100ee5021c9e000ULL
+#define DEMO_ID     0x0100c0501396e000ULL
+#define FULL_ID     0x0100c0501396e000ULL
 #define MAX_FILE    (512 * 1024)          /* per Lua module */
 #define MAX_FILES   16
 #define MAX_ZIP     (32 * 1024 * 1024)    /* 32 MB for kaiHEN ZIP / GitLab archive */
@@ -29,7 +29,7 @@ static FILE *g_log = NULL;
 static char lua_modules[MAX_REMOTE_FILES][128];
 static int module_count;
 
-/* Artemis common/ and seedsow_save/ files — all written to save:/ root */
+/* Artemis common/ and jinki_save/ files — all written to save:/ root */
 #define MAX_COMMON_FILES 16
 static const char *common_filenames[MAX_COMMON_FILES + 1] = { ARTEMIS_COMMON_FILES, NULL };
 static const char *save_filenames[]                       = { ARTEMIS_SAVE_FILES,   NULL };
@@ -104,7 +104,7 @@ static int fetch(const char *url, Buf *out) {
     curl_easy_setopt(c, CURLOPT_CONNECTTIMEOUT, 20L);
     curl_easy_setopt(c, CURLOPT_NOSIGNAL, 1L);
     curl_easy_setopt(c, CURLOPT_SSL_VERIFYPEER, 0L);
-    curl_easy_setopt(c, CURLOPT_USERAGENT, "seedsow-save-injector/1.0");
+    curl_easy_setopt(c, CURLOPT_USERAGENT, "jinki-save-injector/1.0");
     size_t now = 0, total = 0;
     ProgCtx pc = {&now, &total};
     curl_easy_setopt(c, CURLOPT_XFERINFOFUNCTION, cb_progress);
@@ -234,7 +234,7 @@ static u32 u32le(const u8 *p) { return p[0] | ((u32)p[1]<<8) | ((u32)p[2]<<16) |
 
 /* Extract lua/ entries from a GitLab repository archive zip into memory.
    The archive has entries like:
-     seedsow-semi-untethered-main-<sha>/lua/<filename>.lua
+     jinki-semi-untethered-main-<sha>/lua/<filename>.lua
    We populate lua_modules[] with just the filenames and
    downloaded_modules[] with the decompressed file contents.
    commit_sha_out receives the <sha> portion (at least 40 chars).
@@ -293,7 +293,7 @@ static int zip_extract_lua(const u8 *zip, size_t zip_len,
         if (!lua_seg) continue;
 
         /* Extract commit SHA from the prefix portion of the first match.
-           Prefix format: seedsow-semi-untethered-main-<sha>
+           Prefix format: jinki-semi-untethered-main-<sha>
            The SHA is after the last '-' before '/lua/'. */
         if (!commit_sha_out[0]) {
             /* Copy prefix up to /lua/ */
@@ -594,15 +594,15 @@ static int write_save(int profile_idx, const char *commit_sha) {
 
     /* Write commit SHA marker */
     if (ok && commit_sha[0]) {
-        FILE *f = fopen("save:/seedsow_commit.txt", "w");
-        if (!f) { save_failure("Open", "save:/seedsow_commit.txt", errno); ok = 0; }
+        FILE *f = fopen("save:/jinki_commit.txt", "w");
+        if (!f) { save_failure("Open", "save:/jinki_commit.txt", errno); ok = 0; }
         else {
             if (fputs(commit_sha, f) == EOF) {
-                save_failure("Write", "save:/seedsow_commit.txt", errno ? errno : EIO);
+                save_failure("Write", "save:/jinki_commit.txt", errno ? errno : EIO);
                 ok = 0;
             }
             if (fclose(f) != 0) {
-                if (ok) save_failure("Close", "save:/seedsow_commit.txt", errno ? errno : EIO);
+                if (ok) save_failure("Close", "save:/jinki_commit.txt", errno ? errno : EIO);
                 ok = 0;
             }
         }
@@ -622,7 +622,7 @@ static int write_save(int profile_idx, const char *commit_sha) {
 
 /* ---------- step names ---------- */
 static const char *save_steps[GUI_STEP_COUNT] = {
-    "Find Seedsow saves", "Download GitLab archive", "Fetch Artemis files",
+    "Find jinki saves", "Download GitLab archive", "Fetch Artemis files",
     "", "", "Write and commit save"
 };
 
@@ -637,11 +637,11 @@ static void run_save_update(void) {
     gui_set_steps(save_steps);
 
     /* Step 0: scan for saves */
-    gui_step(GUI_STEP_PROFILES, GUI_ACTIVE, "Scanning for Seedsow saves\xe2\x80\xa6");
+    gui_step(GUI_STEP_PROFILES, GUI_ACTIVE, "Scanning for jinki resurrection saves\xe2\x80\xa6");
     scan_profiles();
     if (nprofiles == 0) {
-        gui_step(GUI_STEP_PROFILES, GUI_FAILED, "No Seedsow Lullaby saves found. Launch the game first.");
-        gui_result(0, "No saves found", "Launch Seedsow Lullaby (Demo or Full) at least once to create a save, then run this again.");
+        gui_step(GUI_STEP_PROFILES, GUI_FAILED, "No Jinki Resurrection saves found. Launch the game first.");
+        gui_result(0, "No saves found", "Launch Jinki Resurrection at least once to create a save, then run this again.");
         return;
     }
     char found_msg[64];
@@ -658,7 +658,7 @@ static void run_save_update(void) {
     /* Read last known commit SHA from SD card */
     {
         char last_sha[64] = {0};
-        FILE *lc = fopen("sdmc:/switch/Seedsow-Save-Updater/last_commit.txt", "r");
+        FILE *lc = fopen("sdmc:/switch/Jinki-Save-Updater/last_commit.txt", "r");
         if (lc) {
             if (fgets(last_sha, sizeof(last_sha), lc)) {
                 /* strip trailing newline */
@@ -712,7 +712,7 @@ static void run_save_update(void) {
             if (cache_store(commit_sha, lua_modules, downloaded_modules, module_count) == 0) {
                 cache_prune(commit_sha);
                 /* Write last_commit.txt (cache_store already created the directory) */
-                FILE *lc = fopen("sdmc:/switch/Seedsow-Save-Updater/last_commit.txt", "w");
+                FILE *lc = fopen("sdmc:/switch/jinki-Save-Updater/last_commit.txt", "w");
                 if (lc) { fputs(commit_sha, lc); fclose(lc); }
                 LOG("cache: stored %d files for commit %s\n", module_count, commit_sha);
             }
@@ -753,7 +753,7 @@ static void run_save_update(void) {
             common_count = fi + 1;
             LOG("artemis common: fetched %s (%zu bytes)\n", common_filenames[fi], fb.len);
         }
-        /* Also fetch seedsow_save/ files (e.g. core.lua) into the same array */
+        /* Also fetch jinki_save/ files (e.g. core.lua) into the same array */
         for (int fi = 0; artemis_ok && save_filenames[fi] && common_count < MAX_COMMON_FILES; fi++) {
             char url[512];
             snprintf(url, sizeof(url), "%s%s", ARTEMIS_SAVE_BASE, save_filenames[fi]);
@@ -806,7 +806,7 @@ static void run_save_update(void) {
     }
     gui_step(GUI_STEP_INSTALL, GUI_DONE, "Save written and committed");
     gui_result(1, "Save updated!",
-        "The Lua modules and Artemis files have been written to your Seedsow Lullaby save. Launch the game to run the exploit.");
+        "The Lua modules and Artemis files have been written to your Jinki Resurrection save. Launch the game to run the exploit.");
 }
 
 /* ========== kaiHEN update flow ========== */
@@ -899,8 +899,8 @@ int main(void) {
     curl_global_init(CURL_GLOBAL_DEFAULT);
     romfsInit();
 
-    g_log = fopen("sdmc:/seedsow_log.txt", "w");
-    LOG("=== seedsow-save-injector started ===\n");
+    g_log = fopen("sdmc:/jinki_log.txt", "w");
+    LOG("=== jinki-save-injector started ===\n");
 
     gui_init();
 
