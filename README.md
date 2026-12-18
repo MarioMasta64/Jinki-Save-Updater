@@ -1,14 +1,14 @@
-# Seedsow Save Injector
+# Jinki Resurrection Save Injector
 
-A Switch 2 homebrew (NRO) that installs and updates the **Seedsow Lullaby** exploit save for the Artemis launcher. It writes the launcher files directly into an existing game save and pulls the latest Lua modules over the internet, so there's no copying files by hand.
+A Switch 2 homebrew (NRO) that installs and updates the **Jinki Resurrection** exploit save for the Artemis launcher. It writes the launcher files directly into an existing game save and pulls the latest Lua modules over the internet, so there's no copying files by hand.
 
 The app has two tools on its main menu.
 
 ### Update Save
 
-Scans your consoles for a Seedsow Lullaby save (Demo `0100c0501396e000` or Full `0100c0501396e000`), lets you pick a profile, then:
+Scans your consoles for a Jinki Resurrection save (Demo `0100c0501396e000` or Full `0100c0501396e000`), lets you pick a profile, then:
 
-1. Loads the latest Lua modules from the `MarioMasta64/jinkies-semi-untethered` GitLab repository — downloaded as a single archive, or loaded from the on-SD cache when the save is already current for that commit.
+1. Loads the latest Lua modules from the `MarioMasta64/jinkies-semi-untethered` GitLab repository — downloaded as a single archive, or loaded from the on-SD cache when the save is already current for that commit. \[i would use the original github repo but im lazy to edit the code from gitlab to github because i did it by hand\]
 2. Fetches the Artemis launcher base files (`common/` and `jinki_save/`) from `soniciso1/switch-artemis-launcher`.
 3. Writes everything into the selected save and commits it.
 
