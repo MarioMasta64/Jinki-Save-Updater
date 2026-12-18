@@ -5,8 +5,8 @@
 #include <unistd.h>
 #include <sys/stat.h>
 #include <errno.h>
-#include <curl/curl.h>
-#include <mbedtls/sha256.h>
+#include <curl/curl.h> # sudo pacman -S switch-curl
+#include <mbedtls/sha256.h> # sudo pacman -S switch-mbedtls
 #include <zlib.h>
 #include "gui.h"
 #include "config.h"
