@@ -43,7 +43,7 @@ int cache_load(const char *commit, char names[][128], Buf *files, int *count) {
     if (!index) return -1;
     int expected_count = 0; char header_extra;
     int ok = fgets(line, sizeof(line), index) &&
-             sscanf(line, "Seedsow cache v1 %d%c", &expected_count, &header_extra) == 2 &&
+             sscanf(line, "Jinki cache v1 %d%c", &expected_count, &header_extra) == 2 &&
              header_extra == '\n' && expected_count > 0 && expected_count <= CACHE_MAX_FILES;
     while (ok && fgets(line, sizeof(line), index)) {
         char expected[65], name[128], extra;
@@ -76,7 +76,7 @@ int cache_load(const char *commit, char names[][128], Buf *files, int *count) {
 int cache_store(const char *commit, const char names[][128], const Buf *files, int count) {
     if (!cache_valid_commit(commit) || count <= 0 || count > CACHE_MAX_FILES) return -1;
     char folder[256], path[512], temp[512], index_path[512];
-    if (make_dir("sdmc:/switch") || make_dir("sdmc:/switch/Seedsow-Save-Updater") || make_dir(CACHE_ROOT)) return -1;
+    if (make_dir("sdmc:/switch") || make_dir("sdmc:/switch/Jinki-Save-Updater") || make_dir(CACHE_ROOT)) return -1;
     snprintf(folder, sizeof(folder), CACHE_ROOT "/%s", commit);
     if (make_dir(folder)) return -1;
     snprintf(path, sizeof(path), "%s/files", folder);
@@ -87,7 +87,7 @@ int cache_store(const char *commit, const char names[][128], const Buf *files, i
     snprintf(temp, sizeof(temp), "%s/index.tmp", folder);
     FILE *index = fopen(temp, "wb");
     if (!index) return -1;
-    int ok = fprintf(index, "Seedsow cache v1 %d\n", count) > 0;
+    int ok = fprintf(index, "Jinki cache v1 %d\n", count) > 0;
     for (int i = 0; ok && i < count; i++) {
         if (!safe_name(names[i]) || !files[i].buf || !files[i].len || files[i].len > CACHE_MAX_FILE) { ok = 0; break; }
         snprintf(path, sizeof(path), "%s/files/%.127s", folder, names[i]);
