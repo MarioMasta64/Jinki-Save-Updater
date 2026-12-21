@@ -46,8 +46,8 @@ With devkitPro and libounce installed, set `DEVKITPRO` and `DEVKITA64`, add `dev
 
 - **[Shinygati/Seedsow-Save-Updater](https://github.com/Shinygati/Seedsow-Save-Updater)** — the original work this was based on 
 - **[alula/switch-artemis-launcher](https://github.com/alula/switch-artemis-launcher)** — the original Artemis launcher
-- **[soniciso1/switch-artemis-launcher](https://github.com/soniciso1/switch-artemis-launcher)** — the Jinki Resurrection fork of Artemis launcher and the `common/` + `jinki_save/` exploit files this installer deploys.
-- **[cpypwn/Jinkies](https://github.com/cpypwn/Jinkies)** — the Jinki Resurrection semi-untethered Lua modules fetched and kept up to date.
+- **[soniciso1/switch-artemis-launcher](https://github.com/soniciso1/switch-artemis-launcher)** — the Jinki Resurrection fork of Artemis launcher and the `jinki_save/` exploit files this installer deploys.
+- **[cpypwn/Jinkies](https://github.com/cpypwn/Jinkies)** — the Jinki Resurrection semi-untethered Lua modules fetched and kept up to date and the `save/` exploit files this this installer deploys.
 - **[ouncebrew/kaihen](https://github.com/ouncebrew/kaihen)** — kaiHEN, updated by the second menu tool.
 - **[devkitPro](https://devkitpro.org/)**, libnx and libounce — toolchain and Switch libraries.
 - UI font: **DejaVu Sans** (Bitstream Vera derivative), embedded in `source/gui_font.h`.
