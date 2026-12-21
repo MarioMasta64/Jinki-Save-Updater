@@ -5,7 +5,7 @@
 #define GITLAB_ARCHIVE  "https://gitlab.com/api/v4/projects/" GITLAB_PROJECT "/repository/archive.zip?sha=main"
 
 /* Artemis launcher common/ files — written to save:/ root (inject.lua base layer) */
-#define ARTEMIS_COMMON_BASE "https://raw.githubusercontent.com/cpypwn/Jinkies/master/common/"
+#define ARTEMIS_COMMON_BASE "https://raw.githubusercontent.com/cpypwn/Jinkies/master/save/"
 #define ARTEMIS_COMMON_FILES \
     "core.lua", "core2.lua", "exploita2.lua", "http.lua", \
     "inject.iet", "inject.lua", "inject2.lua", "offsets_jinki.lua", \
