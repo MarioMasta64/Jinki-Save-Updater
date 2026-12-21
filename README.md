@@ -1,4 +1,4 @@
-# I MANUALLY COMBED EACH AND EVERY FILE TO REPLACE EVERYTHING I COULD SEE RELATED TO SEEDSOW, I DECIDED TO MAKE BOTH DEMO AND FULL JUST THE SAME ID TO AVOID RE-EDITING THE MENU AND I REUPLOADED CPYPWN'S REPO TO GITLAB TO AVOID CHANGING IT FROM GITLAB TO GITHUB THIS IS LAZY, BUT DOES WORK i just wanted to have this in case the original author doesnt add more support)
+# I MANUALLY COMBED EACH AND EVERY FILE TO REPLACE EVERYTHING I COULD SEE RELATED TO SEEDSOW, I DECIDED TO MAKE BOTH DEMO AND FULL JUST THE SAME ID TO AVOID RE-EDITING THE MENU AND I REUPLOADED CPYPWN'S REPO TO GITLAB TO AVOID CHANGING IT FROM GITLAB TO GITHUB THIS IS LAZY, BUT DOES WORK i just wanted to have this mostly for myself tbh but if it helps you im glad)
 
 i did test this today and it appears to work, its a little cursed because it replaces the save a couple times since i had to use both the gitlab and github links, i may draft a new release in the future to change this but im lazy and it works so here you go 100% human slopped edits
 
