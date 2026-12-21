@@ -2,6 +2,8 @@
 
 anyways the exploit itself i havent tested yet so idk if this works but it should
 
+the exploit works but the injector does not
+
 btw you also need switch-curl and switch-mbedtls to build which isnt mentioned in the original repo
 
 # Jinki Resurrection Save Injector
