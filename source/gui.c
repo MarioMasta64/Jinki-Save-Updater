@@ -172,7 +172,7 @@ static int begin(void) {
     fill(0, 92, W, 3, C_ACCENT);
     circle(66, 46, 22, C_ACCENT);
     circle(76, 38, 17, C_PANEL);
-    text(&font_title, 104, 62, "Seedsow Save Updater", C_TEXT);
+    text(&font_title, 104, 62, "Jinki Save Updater", C_TEXT);
     const char *sub = "Save by " SAVE_CREDIT "  -  " SAVE_CREDIT_REPO;
     text(&font_small, W - 48 - text_width(&font_small, sub, (size_t)-1), 56, sub, C_MUTED);
     fill(0, H - 62, W, 62, C_PANEL);
@@ -243,7 +243,7 @@ static void draw_menu(int selected) {
 
     static const char *titles[] = {"Update save", "Update kaiHEN", "Exit"};
     static const char *descs[]  = {
-        "Download the latest Lua modules from GitLab and write them to an existing Seedsow save.",
+        "Download the latest Lua modules from GitLab and write them to an existing Jinki save.",
         "Download the latest kaiHEN release from GitHub and extract it to the SD card.",
         "Return to the homebrew launcher."
     };
@@ -311,7 +311,7 @@ int gui_init(void) {
     }
     consoleInit(NULL);
     console = 1;
-    puts("Seedsow Save Updater (text mode)\n");
+    puts("Jinki Save Updater (text mode)\n");
     return -1;
 }
 
@@ -443,7 +443,7 @@ static void draw_choose(const GuiProfile *p, int count, int selected, int top, i
         if (initial[0] >= 'a' && initial[0] <= 'z') initial[0] -= 32;
         text_center(&font_bold, 116, y + 52, initial, C_BG);
         text(&font_bold, 164, y + 40, pr->name, C_TEXT);
-        text(&font_small, 164, y + 68, pr->full ? "Seedsow Lullaby (full game)" : "Seedsow Lullaby Demo", C_MUTED);
+        text(&font_small, 164, y + 68, pr->full ? "Jinki Resurrection (full game)" : "Jinki Resurrection Demo", C_MUTED);
         const char *badge = pr->full ? "FULL GAME" : "DEMO";
         int bw = text_width(&font_small, badge, (size_t)-1) + 32;
         round_rect(1216 - 28 - bw, y + 25, bw, 34, 17, pr->full ? C_GOLD : C_ACCENT);
