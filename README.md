@@ -1,6 +1,6 @@
 # I MANUALLY COMBED EACH AND EVERY FILE TO REPLACE EVERYTHING I COULD SEE RELATED TO SEEDSOW, I DECIDED TO MAKE BOTH DEMO AND FULL JUST THE SAME ID TO AVOID RE-EDITING THE MENU AND I REUPLOADED CPYPWN'S REPO TO GITLAB TO AVOID CHANGING IT FROM GITLAB TO GITHUB THIS IS LAZY, BUT SHOULD WORK (if it does good for you let me know, i just wanted to have this in case the original author doesnt add more support)
 
-anyways the exploit itself i havent tested yet so idk if this works but it should
+i did test this today and it appears to work, its a little cursed because it replaces the save a couple times since i had to use both the gitlab and github links, i may draft a new release in the future to change this but im lazy and it works so here you go 100% human slopped edits
 
 the exploit works but the injector does not
 
