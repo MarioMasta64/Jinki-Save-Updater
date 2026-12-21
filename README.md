@@ -1,4 +1,4 @@
-# THIS IS UNTESTED, I MANUALLY COMBED EACH AND EVERY FILE TO REPLACE EVERYTHING I COULD SEE RELATED TO SEEDSOW, I DECIDED TO MAKE BOTH DEMO AND FULL JUST THE SAME ID TO AVOID RE-EDITING THE MENU AND I REUPLOADED CPYPWN'S REPO TO GITLAB TO AVOID CHANGING IT FROM GITLAB TO GITHUB THIS IS LAZY, BUT SHOULD WORK (if it does good for you let me know, i just wanted to have this in case the original author doesnt add more support)
+# I MANUALLY COMBED EACH AND EVERY FILE TO REPLACE EVERYTHING I COULD SEE RELATED TO SEEDSOW, I DECIDED TO MAKE BOTH DEMO AND FULL JUST THE SAME ID TO AVOID RE-EDITING THE MENU AND I REUPLOADED CPYPWN'S REPO TO GITLAB TO AVOID CHANGING IT FROM GITLAB TO GITHUB THIS IS LAZY, BUT SHOULD WORK (if it does good for you let me know, i just wanted to have this in case the original author doesnt add more support)
 
 btw you also need switch-curl and switch-mbedtls to build which isnt mentioned in the original repo
 
@@ -40,6 +40,7 @@ With devkitPro and libounce installed, set `DEVKITPRO` and `DEVKITA64`, add `dev
 
 ## Credits
 
+- **[Shinygati/Seedsow-Save-Updater](https://github.com/Shinygati/Seedsow-Save-Updater)** — the original work this was based on 
 - **[alula/switch-artemis-launcher](https://github.com/alula/switch-artemis-launcher)** — the original Artemis launcher
 - **[soniciso1/switch-artemis-launcher](https://github.com/soniciso1/switch-artemis-launcher)** — the Jinki Resurrection fork of Artemis launcher and the `common/` + `jinki_save/` exploit files this installer deploys.
 - **[cpypwn/Jinkies](https://github.com/cpypwn/Jinkies)** — the Jinki Resurrection semi-untethered Lua modules fetched and kept up to date.
